@@ -9,7 +9,7 @@ API documentation: <https://cljdoc.org/d/org.clojars.mrdimosthenis/clj-synapses/
 ### Install synapses
 
 ```clojure
-[org.clojars.mrdimosthenis/clj-synapses "1.0.3"]
+[org.clojars.mrdimosthenis/clj-synapses "1.1.0-RC1"]
 ```
 
 ### Load the `net` namespace
