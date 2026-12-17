@@ -2,6 +2,8 @@
 
 A **neural networks** library for **Clojure**!
 
+API documentation: <https://cljdoc.org/d/org.clojars.mrdimosthenis/clj-synapses/>
+
 ## Basic usage
 
 ### Install synapses
@@ -132,7 +134,7 @@ We can provide a `seed` to create a non-random neural network. This way, we can 
 ```
 
 * The `activation-f` function accepts the index of a layer and returns an activation function for its neurons.
-* The `weight-initf` function accepts the index of a layer and returns a weight for the synapses of its neurons.
+* The `weight-init-f` function accepts the index of a layer and returns a weight for the synapses of its neurons.
 
 If we don't provide these functions, the activation function of all neurons is sigmoid, and the weight distribution of
 the synapses is normal between -1.0 and 1.0.
@@ -144,7 +146,7 @@ the synapses is normal between -1.0 and 1.0.
   custom-network)
 ```
 
-![Network Drawing](https://github.com/mrdimosthenis/scala-synapses/blob/master/neural_network.png?raw=true)
+![Network Drawing](https://github.com/mrdimosthenis/clj-synapses/blob/master/neural_network.png?raw=true)
 
 With its svg drawing, we can see what a neural network looks like. The color of each neuron depends on its activation
 function while the transparency of the synapses depends on their weight.
@@ -288,4 +290,18 @@ You can use a `codec` to encode and decode a data point.
 ;;    "petal_width"  "0.1",
 ;;    "petal_length" "1.5"
 ;;    "sepal_length" "4.9"}
+```
+
+## Development
+
+Run the tests with the Clojure CLI:
+
+```bash
+clojure -M:test
+```
+
+Build the jar with `tools.build`:
+
+```bash
+clojure -T:build jar
 ```

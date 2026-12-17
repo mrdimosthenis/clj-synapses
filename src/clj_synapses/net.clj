@@ -196,7 +196,7 @@
   The calculation is performed in parallel.
   When the neural network has huge layers, the parallel calculation boosts the performance."
   [network learning-rate input-values expected-output]
-  (.fitPar network
+  (.parFit network
            learning-rate
            (double-array input-values)
            (double-array expected-output)))

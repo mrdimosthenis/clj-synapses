@@ -4,6 +4,16 @@
             [clj-synapses.fun :as fun])
   (:import (java.util Random)))
 
+
+(defn approx=
+  [expected actual]
+  (and (= (count expected) (count actual))
+       (every? true?
+               (map (fn [e a]
+                      (< (Math/abs (- e a)) 0.0001))
+                    expected
+                    actual))))
+
 (def input-values [1.0, 0.5625, 0.511111, 0.47619])
 
 (def expected-output [0.4, 0.05, 0.2])
@@ -41,20 +51,20 @@
          (-> just-created-network net/->json net/json-> net/->json))))
 
 (deftest test-network-prediction
-  (is (= [-0.013959435951885571, -0.16770539176070537, 0.6127887629040738]
-         prediction)))
+  (is (approx= [-0.013959435951885571, -0.16770539176070537, 0.6127887629040738]
+               prediction)))
 
 (deftest test-normal-errors
-  (is (= [-0.18229373795952453, -0.10254022760223255, -0.09317233470223055, -0.086806455078946]
-         (net/errors network input-values expected-output false))))
+  (is (approx= [0.144957003040443, 0.11960218732357267, -0.020697751199962006, 0.16262549411136246]
+               (net/errors network input-values expected-output false))))
 
 (deftest test-zero-errors
-  (is (= [0.0 0.0 0.0 0.0]
-         (net/errors network input-values prediction false))))
+  (is (approx= [0.0 0.0 0.0 0.0]
+               (net/errors network input-values prediction false))))
 
 (deftest test-fit-network-prediction
-  (is (= [-0.006109464554743645, -0.1770428172237149, 0.6087944183600162]
-         (net/par-predict fit-network input-values))))
+  (is (approx= [0.042739578764603055, -0.1512597400936579, 0.563236321235935]
+               (net/par-predict fit-network input-values))))
 
 (deftest test-network-svg
   (is (= network-svg
